@@ -1,9 +1,12 @@
-
 package CentralServer;
 
+
+// IMPORT PACKAGES =========================================================== //
+import CentralServer.Objects.SocketObjectResponse;
+import CentralServer.HTTP.HttpResponse;
+
 import java.nio.charset.StandardCharsets;
-import java.io.PrintWriter;
-import java.io.OutputStreamWriter;
+import java.io.OutputStream;
 import java.io.IOException;
 import java.net.Socket;
 
@@ -39,27 +42,33 @@ public class RespondingServer implements Runnable {
 
             try {
 
-                SocketObject socketObject = managementServer.take();
+                SocketObjectResponse socketObject = managementServer.take();
 
                 socket = socketObject.getSocket();
 
-                String response = socketObject.getResponse();
+                HttpResponse response = socketObject.getResponse();
 
-                PrintWriter writer = new PrintWriter(
-                    new OutputStreamWriter(
-                        socket.getOutputStream(),
-                        StandardCharsets.UTF_8
-                    ),
-                    true
-                );
+                // Convert response body into UTF-8 bytes.
+                // =====================> byte[] responseBody = response.getBytes(StandardCharsets.UTF_8);
 
-                writer.println(response);
+                // Construct HTTP response headers.
+                String headers =
+                    "HTTP/1.1 200 OK\r\n" +
+                    "Content-Type: text/plain; charset=UTF-8\r\n" +
+                    // =====================> "Content-Length: " + responseBody.length + "\r\n" +
+                    "Connection: close\r\n" +
+                    "\r\n";
 
-                // PrintWriter suppresses most I/O exceptions.
-                if (writer.checkError()) {
+                OutputStream output = socket.getOutputStream();
 
-                    System.err.println("Failed to send client response.");
-                }
+                // Send HTTP headers.
+                output.write(headers.getBytes(StandardCharsets.UTF_8));
+
+                // Send HTTP response body.
+                // =====================> output.write(responseBody);
+
+                // Flush buffered output.
+                output.flush(); 
 
             } catch (InterruptedException e) {
 

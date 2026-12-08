@@ -1,119 +1,106 @@
-
 package CentralServer;
 
+
+// IMPORT PACKAGES =========================================================== //
+import CentralServer.Objects.SocketObjectRequest;
+import CentralServer.Objects.SocketObjectResponse;
+import CentralServer.HTTP.*;
+import CustomExceptions.HttpParseException;
+
+
+// IMPORT JAVA LIBRARY ======================================================= //
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.nio.charset.StandardCharsets;
-import java.io.PrintWriter;
-import java.io.OutputStreamWriter;
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.net.Socket;
-import java.net.SocketTimeoutException;
 
+
+// MAIN CLASS ================================================================ //
 public class ManagementServer implements Runnable {
-
-    private final BlockingQueue<SocketObject> mainQueue;
+    
+    // INITIALIZATION VARIABLES  ============================================== //
+    private final BlockingQueue<SocketObjectResponse> mainQueue;
     private final ReceivingServer receivingServer;
-
+    private final HttpParser httpParser;
+    
+    
+    // TERMINATION VARIABLES ================================================= //
     private volatile boolean running = true;
     private volatile boolean queueStatus = true;
-
+    
+    
+    // TERMINATION METHOD ==================================================== //
     public void end() {
         running = false;
     }
-
+    
+    
+    // CONSTRUCTOR =========================================================== //
     public ManagementServer(ReceivingServer receivingServer) {
 
         this.receivingServer = receivingServer;
         mainQueue = new LinkedBlockingQueue<>(100);
+        httpParser = new HttpParser();
     }
-
+    
+    
+    // RUNNABLE METHOD ======================================================= //
     @Override
     public void run() {
-
+        
+        // Continuous execution until ended
         while (running || queueStatus) {
-
+            
+            // Argument for draining before terminating
             if (!running && receivingServer.isEmpty()) {
 
                 queueStatus = false;
                 continue;
             }
-
+            
+            // Socket declaration and status
+            SocketObjectRequest socketObject = null;
             Socket socket = null;
+            HttpRequest httpRequest = null;
             boolean transferred = false;
-
+            
+            // Process execution
             try {
-
-                socket = receivingServer.take();
-
+                
+                // Dequeue from the queue
+                socketObject = receivingServer.take();
+                
+                socket = socketObject.getSocket();
+                httpRequest = socketObject.getResponse();
+                
                 socket.setSoTimeout(5000);
+                
+                // Process completion and queueing 
+                HttpResponse httpResponse = null;
 
-                BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(
-                        socket.getInputStream(),
-                        StandardCharsets.UTF_8
-                    )
-                );
-
-                String message = reader.readLine();
-
-                // Client disconnected without sending a complete line.
-                if (message == null) {
-                    System.out.println("Connection has been terminated as nothing was sent.");
-                    continue;
-                }
-
-                System.out.println("Client Message: " + message);
-                System.out.println();
-
-                String response =
-                    "You successfully connected to the server.";
-
-                SocketObject newSocketObject =
-                    new SocketObject(socket, response);
+                SocketObjectResponse newSocketObject = new SocketObjectResponse(socket, httpResponse);
 
                 boolean accepted = mainQueue.offer(newSocketObject);
-
+                
+                // Argument for successful queueing
                 if (accepted) {
 
-                    // RespondingServer now owns the socket.
                     transferred = true;
-
                 } else {
 
-                    PrintWriter writer = new PrintWriter(
-                        new OutputStreamWriter(
-                            socket.getOutputStream(),
-                            StandardCharsets.UTF_8
-                        ),
-                        true
-                    );
-
-                    writer.println(
-                        "There are too many requests. Please try again later."
-                    );
+                    // NEEDED IMPLEMENTATION: USING HTTP RESPONSE ERROR
                 }
 
             } catch (InterruptedException e) {
 
                 // Intentional shutdown wake-up.
                 // Continue to the shutdown condition.
-
-            } catch (SocketTimeoutException e) {
-
-                System.out.println("Client timed out.");
-
             } catch (IOException e) {
 
-                System.err.println(
-                    "ManagementServer I/O error: " + e.getMessage()
-                );
-
+                System.err.println("ManagementServer I/O error: " + e.getMessage());
             } finally {
-
-                // Close only if ownership was NOT transferred.
+                
+                // Closing socket for unusuccessful execution process
                 if (socket != null && !transferred) {
 
                     try {
@@ -127,11 +114,14 @@ public class ManagementServer implements Runnable {
                 }
             }
         }
-
+        
+        // Termination message
         System.out.println("ManagementServer Terminated");
     }
-
-    public SocketObject take() throws InterruptedException {
+    
+    
+    // INSTANCIATED METHODS ================================================== //
+    public SocketObjectResponse take() throws InterruptedException {
 
         return mainQueue.take();
     }
