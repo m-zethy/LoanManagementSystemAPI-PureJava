@@ -42,4 +42,22 @@ public class RelationshipObject {
         return parentForeignKeyFieldName;
     }
     
+    public void printRelationshipObject() {
+    
+        System.out.println("Parent: "  + relationshipParent);
+        System.out.println("Resource: " + relationshipResource);
+        System.out.println("Field Name: " + parentForeignKeyFieldName);
+        System.out.print("Children: ");
+        if (relationshipChilds != null) {
+        
+            for (String child : relationshipChilds) {
+        
+                System.out.print(child + " ");
+            }
+        } else {
+        
+            System.out.print(relationshipChilds);
+        }
+    }
+    
 }

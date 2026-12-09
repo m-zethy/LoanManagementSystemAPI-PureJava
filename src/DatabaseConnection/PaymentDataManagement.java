@@ -23,7 +23,7 @@ import java.util.Collections;
 
 
 // MAIN CLASS ================================================================ //
-public class PaymentDataManagement {
+public class PaymentDataManagement implements AccountDataManagementInterface<PaymentAccount> {
     
     // MAIN VARIABLES ======================================================== //
     private HashMap<Integer, PaymentAccount> paymentContainer;
@@ -35,7 +35,8 @@ public class PaymentDataManagement {
     
     
     // GETTER METHODS ======================================================== //
-    public HashMap<Integer, PaymentAccount> getPaymentsDatabase() throws SQLException {
+    @Override
+    public HashMap<Integer, PaymentAccount> getDatabase() throws SQLException {
         
         paymentContainer = new HashMap<>();
         
@@ -88,7 +89,8 @@ public class PaymentDataManagement {
         }
     }
     
-    public PaymentAccount getPayment(int paymentID_temp) throws SQLException {
+    @Override
+    public PaymentAccount getAccount(int paymentID_temp) throws SQLException {
             
         String sql = """
                      SELECT
@@ -144,7 +146,8 @@ public class PaymentDataManagement {
         }
     }
     
-    public ArrayList<PaymentAccount> getPayments(ArrayList<Integer> paymentIDs_temp) throws SQLException {
+    @Override
+    public ArrayList<PaymentAccount> getAccounts(ArrayList<Integer> paymentIDs_temp) throws SQLException {
     
         ArrayList<PaymentAccount> paymentContainer = new ArrayList<>();
         
@@ -197,7 +200,7 @@ public class PaymentDataManagement {
         
         return paymentContainer.isEmpty() ? null : paymentContainer;
     }
-    
+   
     public BigDecimal getPaymentSum(int paymentLoanAccountID_temp) throws SQLException {
     
         String sql = """
@@ -243,7 +246,8 @@ public class PaymentDataManagement {
         }
     }
     
-    public ArrayList<Integer> getPaymentIDs(String resourceParentForeignKeyFieldName, ArrayList<Integer> resourceParentIDs) throws SQLException {
+    @Override
+    public ArrayList<Integer> getAccountIDs(String resourceParentForeignKeyFieldName, ArrayList<Integer> resourceParentIDs) throws SQLException {
     
         ArrayList<Integer> paymentIDs = null;
         

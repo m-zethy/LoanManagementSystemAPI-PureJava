@@ -33,19 +33,19 @@ public class BorrowerAccountManagement {
     // GETTERS METHOD ======================================================== //
     public HashMap<Integer, BorrowerAccount> getAllBorrowers() throws SQLException {
         
-        return borrowerDataManagement.getBorrowersDatabase();
+        return borrowerDataManagement.getDatabase();
     }
     
     public List<Integer> getAllBorrowerID() throws SQLException {
     
         List<Integer> listContainer = new ArrayList<>();
-        HashMap<Integer, BorrowerAccount> borrowerContainer = borrowerDataManagement.getBorrowersDatabase();
+        HashMap<Integer, BorrowerAccount> borrowerContainer = borrowerDataManagement.getDatabase();
         
         for (BorrowerAccount borrower : borrowerContainer.values()) {
         
             if (borrower == null) continue;
             
-            int option = borrower.getBorrowerID();
+            int option = borrower.getID();
             listContainer.add(option);
         }
         
@@ -54,33 +54,33 @@ public class BorrowerAccountManagement {
     
     public BorrowerAccount getBorrower(int borrowerID_temp) throws SQLException {
         
-        return borrowerDataManagement.getBorrower(borrowerID_temp);
+        return borrowerDataManagement.getAccount(borrowerID_temp);
     }
     
     public String getBorrowerName(int borrowerID) throws SQLException {
         
-        BorrowerAccount borrower = borrowerDataManagement.getBorrower(borrowerID);
+        BorrowerAccount borrower = borrowerDataManagement.getAccount(borrowerID);
         
         return borrower.getBorrowerName();
     }
     
     public LocalDate getBorrowerAge(int borrowerID) throws SQLException {
         
-        BorrowerAccount borrower = borrowerDataManagement.getBorrower(borrowerID);
+        BorrowerAccount borrower = borrowerDataManagement.getAccount(borrowerID);
         
         return borrower.getBorrowerBirthday();
     }
     
     public char getBorrowerGender(int borrowerID) throws SQLException {
         
-        BorrowerAccount borrower = borrowerDataManagement.getBorrower(borrowerID);
+        BorrowerAccount borrower = borrowerDataManagement.getAccount(borrowerID);
         
         return borrower.getBorrowerGender();
     }
     
     public String getBorrowerStatus(int borrowerID) throws SQLException {
         
-        BorrowerAccount borrower = borrowerDataManagement.getBorrower(borrowerID);
+        BorrowerAccount borrower = borrowerDataManagement.getAccount(borrowerID);
         
         return borrower.getBorrowerStatus();
     }
@@ -208,7 +208,7 @@ public class BorrowerAccountManagement {
         switch (propertyNumber) {
             
             case 1:
-                int borrowerID = borrower.getBorrowerID();
+                int borrowerID = borrower.getID();
                 if (borrowerID != 0) variableValue = "\"borrowerID\": " + String.valueOf(borrowerID);
                 break;
                 

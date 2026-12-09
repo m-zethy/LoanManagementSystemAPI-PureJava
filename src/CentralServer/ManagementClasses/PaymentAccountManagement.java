@@ -36,14 +36,14 @@ public class PaymentAccountManagement {
     // GETTER METHODS ======================================================== //
     public LocalDateTime getPaymentDateOfCreation(int paymentID) throws SQLException {
 
-        PaymentAccount payment = paymentDataManagement.getPayment(paymentID);
+        PaymentAccount payment = paymentDataManagement.getAccount(paymentID);
 
         return payment.getPaymentDateOfCreation();
     }
     
     public HashMap<Integer, PaymentAccount> getAllPayments() throws SQLException {
 
-        return paymentDataManagement.getPaymentsDatabase();
+        return paymentDataManagement.getDatabase();
     }
     
     public ArrayList<PaymentAccount> getAllPaymentsOrdered() throws SQLException {
@@ -68,7 +68,7 @@ public class PaymentAccountManagement {
     
     public PaymentAccount getPayment(int paymentID_temp) throws SQLException {
 
-        return paymentDataManagement.getPayment(paymentID_temp);
+        return paymentDataManagement.getAccount(paymentID_temp);
     }
     
         public ArrayList<String> getPaymentAllLoanIDAndBorrowerID() throws SQLException {
@@ -80,7 +80,7 @@ public class PaymentAccountManagement {
         
             if (loan == null) continue;
             
-            String option = "L" + loan.getLoanID()+ " - B" + loan.getLoanBorrowerID();
+            String option = "L" + loan.getID()+ " - B" + loan.getLoanBorrowerID();
             listContainer.add(option);
         }
         
@@ -182,7 +182,7 @@ public class PaymentAccountManagement {
         switch (propertyNumber) {
             
             case 1:
-                int paymentID = payment.getPaymentID();
+                int paymentID = payment.getID();
                 if (paymentID != 0) variableValue = "\"paymentID\": " + String.valueOf(paymentID);
                 break;
                 

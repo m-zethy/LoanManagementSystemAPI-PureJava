@@ -3,10 +3,7 @@ package CentralServer.DomainClasses;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-public class BorrowerAccount {
-
-    // Matches the serialVersionUID of your original class
-    private static final long serialVersionUID = 3082916887681801642L;
+public class BorrowerAccount implements AccountInterface {
 
     private int borrowerID = 0;
     private String borrowerName = null;
@@ -44,8 +41,9 @@ public class BorrowerAccount {
     }
 
     // Getters
-
-    public int getBorrowerID() {
+    
+    @Override
+    public int getID() {
         return borrowerID;
     }
 

@@ -42,12 +42,12 @@ public class LoanAccountManagement {
     // GETTER METHODS ======================================================== //
     public HashMap<Integer, LoanAccount> getAllLoans() throws SQLException {
 
-        return loanDataManagement.getLoansDatabase();
+        return loanDataManagement.getDatabase();
     }
     
     public LoanAccount getLoan(int loanID_temp) throws SQLException {
 
-        return loanDataManagement.getLoanAccount(loanID_temp);
+        return loanDataManagement.getAccount(loanID_temp);
     }
     
     public BigDecimal getLoanCurrentOutandingBalance(int loanID_temp) throws SQLException {
@@ -65,13 +65,13 @@ public class LoanAccountManagement {
     public ArrayList<String> getLoanAllBorrowerIDAndNames() throws SQLException {
     
         ArrayList<String> listContainer = new ArrayList<>();
-        HashMap<Integer, BorrowerAccount> loanContainer = borrowerDataManagement.getBorrowersDatabase();
+        HashMap<Integer, BorrowerAccount> loanContainer = borrowerDataManagement.getDatabase();
         
-        for (BorrowerAccount loan : loanContainer.values()) {
+        for (BorrowerAccount borrower : loanContainer.values()) {
         
-            if (loan == null) continue;
+            if (borrower == null) continue;
             
-            String option = "B" + loan.getBorrowerID() + " - " + loan.getBorrowerName();
+            String option = "B" + borrower.getID() + " - " + borrower.getBorrowerName();
             listContainer.add(option);
         }
         
@@ -81,13 +81,13 @@ public class LoanAccountManagement {
     public List<Integer> getAllLoanID() throws SQLException {
     
         List<Integer> listContainer = new ArrayList<>();
-        HashMap<Integer, LoanAccount> loanContainer = loanDataManagement.getLoansDatabase();
+        HashMap<Integer, LoanAccount> loanContainer = loanDataManagement.getDatabase();
         
         for (LoanAccount loan : loanContainer.values()) {
         
             if (loan == null) continue;
             
-            int option = loan.getLoanID();
+            int option = loan.getID();
             listContainer.add(option);
         }
         
@@ -96,21 +96,21 @@ public class LoanAccountManagement {
     
     public String getLoanStatus(int loanID) throws SQLException {
 
-        LoanAccount loan = loanDataManagement.getLoanAccount(loanID);
+        LoanAccount loan = loanDataManagement.getAccount(loanID);
 
         return loan.getLoanStatus();
     }
 
     public LocalDateTime getLoanDateOfCreation(int loanID) throws SQLException {
 
-        LoanAccount loan = loanDataManagement.getLoanAccount(loanID);
+        LoanAccount loan = loanDataManagement.getAccount(loanID);
 
         return loan.getLoanDateOfcreation();
     }
 
     public BigDecimal getLoanFutureValue(int loanID) throws SQLException {
         
-        LoanAccount loan = loanDataManagement.getLoanAccount(loanID);
+        LoanAccount loan = loanDataManagement.getAccount(loanID);
         
         String loanInterestType = loan.getLoanInterestType();
         BigDecimal loanPrincipalAmount = loan.getLoanPrincipalAmount();
@@ -311,7 +311,7 @@ public class LoanAccountManagement {
         switch (propertyNumber) {
             
             case 1:
-                int loanID = loan.getLoanID();
+                int loanID = loan.getID();
                 if (loanID != 0) variableValue = "\"loanID\": " + String.valueOf(loanID);
                 break;
                 

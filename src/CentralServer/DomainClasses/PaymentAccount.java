@@ -3,9 +3,7 @@ package CentralServer.DomainClasses;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-public class PaymentAccount {
-
-    private static final long serialVersionUID = 1L;
+public class PaymentAccount implements AccountInterface {
 
     private int paymentID;
     private String paymentTitle;
@@ -32,8 +30,9 @@ public class PaymentAccount {
         paymentDateOfCreation = paymentDateOfCreation_temp;
         paymentMethod = paymentMethod_temp;
     }
-
-    public int getPaymentID() {
+    
+    @Override
+    public int getID() {
         return paymentID;
     }
 

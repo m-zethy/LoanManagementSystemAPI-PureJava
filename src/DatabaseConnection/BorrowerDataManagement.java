@@ -23,7 +23,7 @@ import java.util.Collections;
 
 
 // MAIN CLASS ================================================================ //
-public class BorrowerDataManagement {
+public class BorrowerDataManagement implements AccountDataManagementInterface<BorrowerAccount> {
     
     // MAIN VARIABLES ======================================================== //
     private HashMap<Integer, BorrowerAccount> borrowerContainer;
@@ -35,7 +35,8 @@ public class BorrowerDataManagement {
     
     
     // GETTER METHODS ======================================================== //
-    public HashMap<Integer, BorrowerAccount> getBorrowersDatabase() throws SQLException {
+    @Override
+    public HashMap<Integer, BorrowerAccount> getDatabase() throws SQLException {
         
         borrowerContainer = new HashMap<>();
         
@@ -91,7 +92,8 @@ public class BorrowerDataManagement {
         }
     }
     
-    public BorrowerAccount getBorrower(int borrowerID_temp) throws SQLException {
+    @Override
+    public BorrowerAccount getAccount(int borrowerID_temp) throws SQLException {
             
         String sql = """
                      SELECT *
@@ -150,7 +152,8 @@ public class BorrowerDataManagement {
         }
     }
     
-    public ArrayList<BorrowerAccount> getBorrowers(ArrayList<Integer> borrowerIDs_temp) throws SQLException {
+    @Override
+    public ArrayList<BorrowerAccount> getAccounts(ArrayList<Integer> borrowerIDs_temp) throws SQLException {
         
         ArrayList<BorrowerAccount> borrowerContainer = new ArrayList<>();
         
@@ -216,7 +219,8 @@ public class BorrowerDataManagement {
         return borrowerContainer.isEmpty() ? null : borrowerContainer;
     }
     
-    public ArrayList<Integer> getBorrowerIDs(String resourceParentForeignKeyFieldName, ArrayList<Integer> resourceParentIDs) throws SQLException {
+    @Override
+    public ArrayList<Integer> getAccountIDs(String resourceParentForeignKeyFieldName, ArrayList<Integer> resourceParentIDs) throws SQLException {
     
         ArrayList<Integer> borrowerIDs = null;
         
@@ -231,7 +235,7 @@ public class BorrowerDataManagement {
         return borrowerIDs;
     }
     
-    private ArrayList<Integer> getAllBorrowerIDs() throws SQLException {
+    public ArrayList<Integer> getAllBorrowerIDs() throws SQLException {
         
         ArrayList<Integer> borrowerIDs = new ArrayList<>();
         

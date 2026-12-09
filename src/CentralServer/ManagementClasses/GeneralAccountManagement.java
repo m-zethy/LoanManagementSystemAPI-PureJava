@@ -1,69 +1,59 @@
 package CentralServer.ManagementClasses;
 
+
+// IMPORT PACKAGES =========================================================== //
 import CentralServer.Route.ResourceRelationship;
 import CentralServer.DomainClasses.*;
-import DatabaseConnection.BorrowerDataManagement;
-import DatabaseConnection.LoanDataManagement;
-import DatabaseConnection.PaymentDataManagement;
+import CustomExceptions.PathStructureException;
+import DatabaseConnection.*;
 
+
+// IMPORT JAVA LIBRARY ======================================================= //
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+
+// MAIN CLASS ================================================================ //
 public class GeneralAccountManagement {
     
     private ResourceRelationship resourceRelationship;
-    private BorrowerDataManagement borrowerDataManagement;
-    private LoanDataManagement loanDataManagement;
-    private PaymentDataManagement paymentDataManagement;
     
     public GeneralAccountManagement(ResourceRelationship resourceRelationship) {
     
         this.resourceRelationship = resourceRelationship;
-        borrowerDataManagement = new BorrowerDataManagement();
-        loanDataManagement = new LoanDataManagement();
-        paymentDataManagement = new PaymentDataManagement();
     }
     
-    public ArrayList<Integer> getAccountIDs(String resourceName, ArrayList<Integer> resourceParentIDs) throws SQLException, IllegalArgumentException {
+    public <T extends AccountInterface> ArrayList<T> getAccounts(
+            ArrayList<Integer> accountIDs, 
+            AccountDataManagementInterface<T> accountType
+    ) throws SQLException {
         
-        ArrayList<Integer> accountIDs;
+        return accountType.getAccounts(accountIDs);
+    }
+    
+    public ArrayList<Integer> getAccountIDs(ArrayList<Integer> resourceParentsIDs, String resourceNames) throws SQLException, PathStructureException {
         
+        AccountDataManagementInterface<?> accountType = getAccountDataManagement(resourceNames);
+        
+        return accountType.getAccountIDs(resourceRelationship.getRelationshipObject(resourceNames).getParentForeignKeyFieldName(), resourceParentsIDs);
+    }
+    
+    private AccountDataManagementInterface<?> getAccountDataManagement(String resourceName) throws PathStructureException {
+                
         switch (resourceName) {
-        
+            
             case "borrowers":
-                accountIDs = borrowerDataManagement.getBorrowerIDs(null, resourceParentIDs);
-                break;
+                return new BorrowerDataManagement();
                 
             case "loans":
-                String loanParentForeignKeyFieldName = resourceRelationship.getRelationshipObject("loans").getParentForeignKeyFieldName();
-                accountIDs = loanDataManagement.getLoanIDs(loanParentForeignKeyFieldName, resourceParentIDs);
-                break;
+                return new LoanDataManagement();
                 
             case "payments":
-                String paymentParentForeignKeyFieldName = resourceRelationship.getRelationshipObject("payments").getParentForeignKeyFieldName();
-                accountIDs = paymentDataManagement.getPaymentIDs(paymentParentForeignKeyFieldName, resourceParentIDs);
-                break;
+                return new PaymentDataManagement();
                 
             default:
-                throw new IllegalArgumentException("Unrcognized resource name.");
+                throw new PathStructureException("Invalid resource name.");
         }
-        
-        return accountIDs;
-    }
-    
-    public ArrayList<BorrowerAccount> getBorrowerAccounts(ArrayList<Integer> borrowerIDs) throws SQLException {
-        
-        return borrowerDataManagement.getBorrowers(borrowerIDs);
-    }
-    
-    public ArrayList<LoanAccount> getLoanAccounts(ArrayList<Integer> loanIDs) throws SQLException {
-        
-        return loanDataManagement.getLoans(loanIDs);
-    }
-    
-    public ArrayList<PaymentAccount> getPaymentAccounts(ArrayList<Integer> paymentIDs) throws SQLException {
-        
-        return paymentDataManagement.getPayments(   paymentIDs);
     }
     
 }

@@ -66,7 +66,7 @@ public class RouteTesting {
     
         RoutePathFinder routePathFinder = new RoutePathFinder();
         
-        HttpRequest httpRequest = new HttpRequest("GET /api/borrowers/sampleA/3 HTTP/1.1", null, null, null, null, null, null, null);
+        HttpRequest httpRequest = new HttpRequest("GET /api/borrowers/payments/3 HTTP/1.1", null, null, null, null, null, null, null);
         
         try {
         

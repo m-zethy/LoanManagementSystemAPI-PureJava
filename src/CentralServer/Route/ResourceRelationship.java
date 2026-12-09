@@ -3,6 +3,8 @@ package CentralServer.Route;
 import CustomExceptions.PathStructureException;
 import CentralServer.Objects.RelationshipObject;
 import CentralServer.Objects.ResourceObject;
+import DatabaseConnection.MetaDataManagement;
+import java.sql.SQLException;
 
 import java.util.HashMap;
 import java.util.List;
@@ -13,10 +15,18 @@ public class ResourceRelationship {
     private HashMap<String, RelationshipObject> resourceContainer;
     private ArrayList<String> resourceNames;
     
-    public ResourceRelationship() {
+    public ResourceRelationship() throws SQLException {
     
         resourceContainer = new HashMap<>();
-        initiateRelationshipContainer();  
+        initiateResourceRelationship();
+        //initiateRelationshipContainer();  
+    }
+    
+    private void initiateResourceRelationship() throws SQLException {
+    
+        MetaDataManagement management = new MetaDataManagement();
+        
+        this.resourceContainer = management.initiateResourceRelationship();
     }
     
     private void initiateRelationshipContainer() {

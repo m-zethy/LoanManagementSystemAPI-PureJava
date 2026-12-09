@@ -23,7 +23,7 @@ import java.util.Collections;
 
 
 // MAIN CLASS ================================================================ //
-public class LoanDataManagement {
+public class LoanDataManagement implements AccountDataManagementInterface<LoanAccount> {
     
     // MAIN VARIABLES ======================================================== //
     HashMap<Integer, LoanAccount> loanContainer;
@@ -33,7 +33,8 @@ public class LoanDataManagement {
     public LoanDataManagement() {}
     
     // GETTER METHODS ======================================================== //
-    public HashMap<Integer, LoanAccount> getLoansDatabase() throws SQLException {
+    @Override
+    public HashMap<Integer, LoanAccount> getDatabase() throws SQLException {
         
         loanContainer = new HashMap<>();
         
@@ -83,7 +84,8 @@ public class LoanDataManagement {
         }
     }
     
-    public LoanAccount getLoanAccount(int loanID_temp) throws SQLException {
+    @Override
+    public LoanAccount getAccount(int loanID_temp) throws SQLException {
             
         String sql = """
                      SELECT *
@@ -136,11 +138,12 @@ public class LoanDataManagement {
         }
     }
     
-    public ArrayList<LoanAccount> getLoans (Integer[] loanIDs_temp) throws SQLException {
+    @Override
+    public ArrayList<LoanAccount> getAccounts(ArrayList<Integer> loanIDs_temp) throws SQLException {
     
         ArrayList<LoanAccount> loanContainer = new ArrayList<>();
         
-        String placeholder = String.join(", ", Collections.nCopies(loanIDs_temp.length, "?"));
+        String placeholder = String.join(", ", Collections.nCopies(loanIDs_temp.size(), "?"));
         
         String sql = """
                      SELECT *
@@ -152,9 +155,9 @@ public class LoanDataManagement {
              PreparedStatement pstmt = connection.prepareStatement(sql)
         ) {
             
-            for (int i = 0; i < loanIDs_temp.length; i++) {
+            for (int i = 0; i < loanIDs_temp.size(); i++) {
             
-                pstmt.setInt(i + 1, loanIDs_temp[i]);
+                pstmt.setInt(i + 1, loanIDs_temp.get(i));
             }
             
             try (ResultSet result = pstmt.executeQuery()) {
@@ -196,7 +199,8 @@ public class LoanDataManagement {
         return loanContainer.isEmpty() ? null : loanContainer;
     }
     
-    public ArrayList<Integer> getLoanIDs(String resourceParentForeignKeyFieldName, Integer[] resourceParentIDs) throws SQLException {
+    @Override
+    public ArrayList<Integer> getAccountIDs(String resourceParentForeignKeyFieldName, ArrayList<Integer> resourceParentIDs) throws SQLException {
     
         ArrayList<Integer> loanIDs = null;
         
@@ -234,11 +238,11 @@ public class LoanDataManagement {
         return loanIDs.isEmpty() ? null : loanIDs;
     }
     
-    private ArrayList<Integer> getLoanIDsWithParentIDs(String parentForeignKey, Integer[] resourceParentIDs) throws SQLException {
+    private ArrayList<Integer> getLoanIDsWithParentIDs(String parentForeignKey, ArrayList<Integer> resourceParentIDs) throws SQLException {
     
         ArrayList<Integer> loanIDs = new ArrayList<>();
         
-        String placeholder = String.join(", ", Collections.nCopies(resourceParentIDs.length, "?"));
+        String placeholder = String.join(", ", Collections.nCopies(resourceParentIDs.size(), "?"));
         
         String sql = """
                      SELECT loanID
@@ -249,9 +253,9 @@ public class LoanDataManagement {
         try (Connection connection = MainDatabaseConnection.getConnection();
              PreparedStatement pstmt = connection.prepareStatement(sql)) {
         
-            for (int i = 0; i < resourceParentIDs.length; i++) {
+            for (int i = 0; i < resourceParentIDs.size(); i++) {
             
-                pstmt.setInt(i + 1, resourceParentIDs[i]);
+                pstmt.setInt(i + 1, resourceParentIDs.get(i));
             }
 
             try (ResultSet result = pstmt.executeQuery()) {

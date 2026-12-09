@@ -5,9 +5,7 @@ import CentralServer.ManagementClasses.LoanCalculator;
 import java.time.LocalDateTime;
 import java.math.BigDecimal;
 
-public class LoanAccount {
-
-    private static final long serialVersionUID = 1L;
+public class LoanAccount implements AccountInterface {
 
     // Input Variables
     private int loanID = 0;
@@ -66,7 +64,8 @@ public class LoanAccount {
     }
 
     // Loan Account ID
-    public int getLoanID() {
+    @Override
+    public int getID() {
         return loanID;
     }
 

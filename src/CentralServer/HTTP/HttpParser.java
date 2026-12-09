@@ -113,15 +113,15 @@ public class HttpParser {
                 
                 resourceNameReturned = resourceName;
                 
-                accountIDsReturned = generalAccountManagement.getAccountIDs(resourceName, accountIDs);
+                accountIDsReturned = generalAccountManagement.getAccountIDs(accountIDs, resourceName);
                 
                 resourcePath = resourcePath.getResourceObject();
                 
                 if (resourcePath == null) childExists = false;
             }
+            
+            
         }
-        
-        
         
         return httpResponse;
     }
