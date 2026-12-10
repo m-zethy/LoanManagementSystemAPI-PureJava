@@ -6,6 +6,7 @@ import CentralServer.Objects.RelationshipObject;
 import CentralServer.Objects.ResourceObject;
 import CentralServer.HTTP.HttpRequest;
 import CustomExceptions.PathStructureException;
+import java.sql.SQLException;
 
 
 // IMPORT JAVA LIBRARY ======================================================= //
@@ -22,14 +23,14 @@ public class RoutePathFinder {
     
     
     // CONSTRUCTOR =========================================================== //
-    public RoutePathFinder() {
+    public RoutePathFinder() throws SQLException {
     
         resourceRelationship = new ResourceRelationship();
     }
     
     
     // PUBLIC METHODS ======================================================== //    
-    public ResourceObject getRelationshipPath(HttpRequest httpRequest) throws PathStructureException {
+    public ResourceObject getRelationshipPath(HttpRequest httpRequest) throws SQLException, PathStructureException {
         
         ArrayList<String> dividedRequestPath = divideRequestPath(httpRequest);
         
@@ -76,7 +77,7 @@ public class RoutePathFinder {
     
     
     // PRIVATE METHODS ======================================================= //
-    private ResourceObject getParentSideRelationshipPath(RelationshipObject relationshipObject, HashMap<String, String> resourceMap) {
+    private ResourceObject getParentSideRelationshipPath(RelationshipObject relationshipObject, HashMap<String, String> resourceMap) throws SQLException {
         
         ResourceObject relationshipPath_temp = new ResourceObject(relationshipObject.getRelationshipResource(), null);
         relationshipPath_temp.setResourceIdentifier(resourceMap.get(relationshipObject.getRelationshipResource()));
@@ -117,7 +118,7 @@ public class RoutePathFinder {
         return relationshipPath;
     }
     
-    private ResourceObject getChildrenSideRelationshipPath(RelationshipObject relationshipObject, ResourceObject resourceObject, HashMap<String, String> resourceMap) throws PathStructureException {
+    private ResourceObject getChildrenSideRelationshipPath(RelationshipObject relationshipObject, ResourceObject resourceObject, HashMap<String, String> resourceMap) throws SQLException, PathStructureException {
         
         List<String> resourceChildren = relationshipObject.getRelationshipChilds();
         

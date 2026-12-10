@@ -1,6 +1,7 @@
 package CentralServer.Objects;
 
 import CentralServer.Route.ResourceRelationship;
+import java.sql.SQLException;
 
 public class ResourceObject {
     
@@ -10,7 +11,7 @@ public class ResourceObject {
     private String resourceIdentifier;
     private ResourceObject resourceObject;
     
-    public ResourceObject(String resourceName, ResourceObject resourceObject) {
+    public ResourceObject(String resourceName, ResourceObject resourceObject) throws SQLException {
     
         this.resourceName = resourceName;
         this.resourceIdentifier = null;
