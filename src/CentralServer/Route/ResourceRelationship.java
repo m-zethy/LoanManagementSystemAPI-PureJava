@@ -151,7 +151,7 @@ public class ResourceRelationship {
         return resourceNames.remove(index);
     }
     
-    public ResourceObject getRelationshipPath(ArrayList<String> resourceNames) throws PathStructureException {
+    public ResourceObject getRelationshipPath(ArrayList<String> resourceNames) throws SQLException, PathStructureException {
         
         resourceNamesValidator(resourceNames);
         
@@ -185,7 +185,7 @@ public class ResourceRelationship {
         return relationshipPath;
     }
     
-    public ResourceObject getParentSideRelationshipPath(RelationshipObject relationshipObject) {
+    public ResourceObject getParentSideRelationshipPath(RelationshipObject relationshipObject) throws SQLException {
         
         ResourceObject relationshipPath_temp = new ResourceObject(relationshipObject.getRelationshipResource(), null);
         
@@ -224,7 +224,7 @@ public class ResourceRelationship {
         return relationshipPath;
     }
     
-    public ResourceObject getChildrenSideRelationshipPath(RelationshipObject relationshipObject, ResourceObject resourceObject) throws PathStructureException {
+    public ResourceObject getChildrenSideRelationshipPath(RelationshipObject relationshipObject, ResourceObject resourceObject) throws SQLException, PathStructureException {
         
         List<String> resourceChildren = relationshipObject.getRelationshipChilds();
         

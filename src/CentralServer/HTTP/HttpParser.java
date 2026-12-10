@@ -25,7 +25,7 @@ public class HttpParser {
     
     
     // CONSTRUCTOR =========================================================== //
-    public HttpParser() {
+    public HttpParser() throws SQLException {
         
         resourceRelationship = new ResourceRelationship();
         routePathFinder = new RoutePathFinder();
