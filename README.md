@@ -6,8 +6,8 @@
 
 1. [Java Swing with file storage](https://github.com/m-zethy/JavaSwingProjectOOP)
 2. [Java Swing with MySQL](https://github.com/m-zethy/LoanManagementSystem-IntegratedSQL)
-3. **API in pure Java** (you are here, unfinished)
-4. REST API with Spring Boot
+3. [**API in pure Java**](https://github.com/m-zethy/LoanManagementSystemAPI-PureJava) (you are here, unfinished)
+4. [REST API with Spring Boot](https://github.com/m-zethy/LoanManagementSystemAPI-SpringBoot)
 5. Java Swing client application
 
 Where version 2 is a desktop app that talks to the database directly, this trial explores putting a server between the client and the database.
